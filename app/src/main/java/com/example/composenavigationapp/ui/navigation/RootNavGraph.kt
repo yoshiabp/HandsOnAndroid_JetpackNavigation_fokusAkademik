@@ -1,13 +1,3 @@
-package com.example.composenavigationapp.ui.navigation
-
-import androidx.compose.runtime.Composable
-import androidx.navigation.NavHostController
-import androidx.navigation.compose.NavHost
-import androidx.navigation.compose.composable
-import androidx.navigation.navigation
-import com.example.composenavigationapp.ui.screens.SplashScreen
-import com.example.composenavigationapp.ui.screens.PlaceholderHomeScreen
-
 @Composable
 fun RootNavGraph(
     navController: NavHostController
@@ -16,11 +6,10 @@ fun RootNavGraph(
         navController = navController,
         startDestination = Routes.SPLASH
     ) {
-        // 1) Splash sebagai start
+        // Splash Screen
         composable(Routes.SPLASH) {
             SplashScreen(
                 onFinished = {
-                    // Pindah ke main_graph dan hapus splash dari backstack
                     navController.navigate(Routes.MAIN_GRAPH) {
                         popUpTo(Routes.SPLASH) { inclusive = true }
                         launchSingleTop = true
@@ -29,16 +18,11 @@ fun RootNavGraph(
             )
         }
 
-        // 2) Main graph (akan diisi pada langkah berikut)
-        navigation(
-            startDestination = Routes.HOME,
-            route = Routes.MAIN_GRAPH
-        ) {
-            // Untuk sementara, definisikan minimal satu layar agar bisa dicoba
-            composable(Routes.HOME) {
-                PlaceholderHomeScreen()
-            }
-            // Nanti di Langkah 3+ kita tambah: DETAIL, PROFILE, SETTINGS, ADD
+        // Main Graph
+        // Sebelumnya: navigation(route = MAIN_GRAPH) { ... }
+        // Sekarang: satu composable yang menampilkan MainScaffold
+        composable(Routes.MAIN_GRAPH) {
+            MainScaffold() // Dibuat di langkah 3.2
         }
     }
 }

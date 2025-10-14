@@ -5,6 +5,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Home
+import androidx.compose.material.icons.filled.Info  // Added for About
 import androidx.compose.material.icons.filled.Person
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material3.*
@@ -15,24 +16,22 @@ import androidx.navigation.NavDestination.Companion.hierarchy
 import androidx.navigation.NavGraph.Companion.findStartDestination
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.*
+import com.example.composenavigationapp.ui.screens.AboutScreen  // New import
+import com.example.composenavigationapp.ui.screens.AddScreen
+import com.example.composenavigationapp.ui.screens.DetailScreen
+import com.example.composenavigationapp.ui.screens.HomeScreen
+import com.example.composenavigationapp.ui.screens.ProfileScreen
+import com.example.composenavigationapp.ui.screens.SettingsScreen
 import kotlinx.coroutines.launch
 
-// --- Bottom Navigation Items ---
-sealed class BottomItem(
-    val route: String,
-    val label: String,
-    val icon: androidx.compose.ui.graphics.vector.ImageVector
-) {
+// --- BottomNav items --- (Added About)
+sealed class BottomItem(val route: String, val label: String, val icon: androidx.compose.ui.graphics.vector.ImageVector) {
     data object Home : BottomItem(Routes.HOME, "Home", Icons.Filled.Home)
     data object Profile : BottomItem(Routes.PROFILE, "Profile", Icons.Filled.Person)
     data object Settings : BottomItem(Routes.SETTINGS, "Settings", Icons.Filled.Settings)
+    data object About : BottomItem(Routes.ABOUT, "About", Icons.Filled.Info)
 }
-
-private val bottomItems = listOf(
-    BottomItem.Home,
-    BottomItem.Profile,
-    BottomItem.Settings
-)
+private val bottomItems = listOf(BottomItem.Home, BottomItem.Profile, BottomItem.Settings, BottomItem.About)
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -46,12 +45,8 @@ fun MainScaffold() {
         drawerContent = {
             AppDrawer(
                 onNavigate = { route ->
-                    // Navigasi via Drawer
                     navController.navigate(route) {
-                        // popUpTo start agar tidak menumpuk
-                        popUpTo(navController.graph.findStartDestination().id) {
-                            saveState = true
-                        }
+                        popUpTo(navController.graph.findStartDestination().id) { saveState = true }
                         launchSingleTop = true
                         restoreState = true
                     }
@@ -65,14 +60,11 @@ fun MainScaffold() {
                 TopAppBar(
                     title = {
                         val current = currentRoute(navController)
-                        Text(current ?: "Compose Navigation App")
+                        Text(current ?: "Compose App")
                     },
                     navigationIcon = {
                         IconButton(onClick = { scope.launch { drawerState.open() } }) {
-                            Icon(
-                                Icons.Filled.Home,
-                                contentDescription = "Menu"
-                            ) // ikon bebas, hanya pemicu drawer
+                            Icon(Icons.Filled.Home, contentDescription = "Menu")
                         }
                     }
                 )
@@ -80,7 +72,6 @@ fun MainScaffold() {
             bottomBar = { BottomNavBar(navController) },
             floatingActionButton = {
                 FloatingActionButton(onClick = {
-                    // FAB menuju layar ADD
                     navController.navigate(Routes.ADD) {
                         launchSingleTop = true
                     }
@@ -108,19 +99,13 @@ private fun BottomNavBar(navController: NavHostController) {
                 selected = selected,
                 onClick = {
                     navController.navigate(item.route) {
-                        popUpTo(navController.graph.findStartDestination().id) {
-                            saveState = true
-                        }
+                        popUpTo(navController.graph.findStartDestination().id) { saveState = true }
                         launchSingleTop = true
                         restoreState = true
                     }
                 },
-                icon = {
-                    Icon(item.icon, contentDescription = item.label)
-                },
-                label = {
-                    Text(item.label)
-                }
+                icon = { Icon(item.icon, contentDescription = item.label) },
+                label = { Text(item.label) }
             )
         }
     }
@@ -135,11 +120,7 @@ private fun currentRoute(navController: NavHostController): String? =
 @Composable
 private fun AppDrawer(onNavigate: (String) -> Unit) {
     ModalDrawerSheet {
-        Text(
-            "Menu",
-            style = MaterialTheme.typography.titleMedium,
-            modifier = Modifier.padding(16.dp)
-        )
+        Text("Menu", style = MaterialTheme.typography.titleMedium, modifier = Modifier.padding(16.dp))
         NavigationDrawerItem(
             label = { Text("Home") },
             selected = false,
@@ -155,15 +136,17 @@ private fun AppDrawer(onNavigate: (String) -> Unit) {
             selected = false,
             onClick = { onNavigate(Routes.SETTINGS) }
         )
+        NavigationDrawerItem(  // Added About to Drawer
+            label = { Text("About") },
+            selected = false,
+            onClick = { onNavigate(Routes.ABOUT) }
+        )
     }
 }
 
 @Composable
 private fun MainNavHost(navController: NavHostController) {
-    NavHost(
-        navController = navController,
-        startDestination = Routes.HOME
-    ) {
+    NavHost(navController, startDestination = Routes.HOME) {
         composable(Routes.HOME) { HomeScreen(navController) }
         composable("${Routes.DETAIL}/{id}") { backStack ->
             val id = backStack.arguments?.getString("id")
@@ -172,5 +155,6 @@ private fun MainNavHost(navController: NavHostController) {
         composable(Routes.PROFILE) { ProfileScreen() }
         composable(Routes.SETTINGS) { SettingsScreen() }
         composable(Routes.ADD) { AddScreen(navController) }
+        composable(Routes.ABOUT) { AboutScreen() }  // New composable for AboutScreen
     }
 }

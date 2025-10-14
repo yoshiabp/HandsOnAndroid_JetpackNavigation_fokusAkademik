@@ -1,11 +1,13 @@
 package com.example.composenavigationapp.ui.screens
 
 import androidx.compose.foundation.layout.*
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Info
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
@@ -18,28 +20,24 @@ fun SplashScreen(
     onFinished: () -> Unit,
     delayMillis: Long = 2000L
 ) {
-    // Jalankan efek sekali: delay lalu panggil onFinished()
     LaunchedEffect(Unit) {
         delay(delayMillis)
         onFinished()
     }
-
     Box(
         modifier = Modifier
             .fillMaxSize()
             .padding(24.dp),
         contentAlignment = Alignment.Center
     ) {
-        Column(
-            horizontalAlignment = Alignment.CenterHorizontally
-        ) {
+        Column(horizontalAlignment = Alignment.CenterHorizontally) {
+            Icon(Icons.Filled.Info, contentDescription = "App Icon", tint = MaterialTheme.colorScheme.primary)  // Added icon usage
+            Spacer(Modifier.height(8.dp))
             Text(
                 text = "Compose Navigation App",
-                style = MaterialTheme.typography.headlineSmall.copy(
-                    fontWeight = FontWeight.Bold
-                )
+                style = MaterialTheme.typography.headlineSmall.copy(fontWeight = FontWeight.Bold)
             )
-            Spacer(modifier = Modifier.height(16.dp))
+            Spacer(Modifier.height(16.dp))
             CircularProgressIndicator()
         }
     }

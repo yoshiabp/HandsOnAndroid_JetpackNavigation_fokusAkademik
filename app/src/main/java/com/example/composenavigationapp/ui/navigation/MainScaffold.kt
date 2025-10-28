@@ -1,5 +1,7 @@
 package com.example.composenavigationapp.ui.navigation
 
+import AddScreen
+import ProfileScreen
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
@@ -11,16 +13,14 @@ import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
 import androidx.navigation.NavDestination
 import androidx.navigation.NavDestination.Companion.hierarchy
 import androidx.navigation.NavGraph.Companion.findStartDestination
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.*
 import com.example.composenavigationapp.ui.screens.AboutScreen  // New import
-import com.example.composenavigationapp.ui.screens.AddScreen
-import com.example.composenavigationapp.ui.screens.DetailScreen
 import com.example.composenavigationapp.ui.screens.HomeScreen
-import com.example.composenavigationapp.ui.screens.ProfileScreen
 import com.example.composenavigationapp.ui.screens.SettingsScreen
 import kotlinx.coroutines.launch
 
